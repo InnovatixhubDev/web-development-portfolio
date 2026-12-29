@@ -1,0 +1,49 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://bcc:${DB_PASSWORD:?Set DB_PASSWORD in .env}@db:5432/bcc
+      DATA_DIR: /app/data
+      TRUST_PROXY: "1"
+    volumes:
+      - appdata:/app/data
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bcc
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: bcc
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bcc"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  # HTTPS with an automatic certificate. Leave it out if the server already runs Nginx or Apache:
+  #   docker compose up -d app db
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on:
+      - app
+volumes:
+  appdata:
+  dbdata:
+  caddydata:

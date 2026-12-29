@@ -1,0 +1,13 @@
+{
+  "name": "ai-business-command-center",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "pg": "^8.13.0",
+    "web-push": "^3.6.7"
+  }
+}

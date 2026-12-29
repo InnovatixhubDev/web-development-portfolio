@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-app="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Business Command Center</title>
+
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#0d1628">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="self.css">
+<script src="/boot.js"></script><script src="shim.js"></script>
+</head>
+<body>
+<div id="app">
+<aside id="side" aria-label="Main navigation">
+<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1c4f9c"/><path d="M9 24V15M15 24V10M21 24v-6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="10" r="3.500" fill="#38c6e0"/></svg><span>AI Business Command Center</span></div>
+<nav id="nav"></nav>
+</aside>
+<div id="main">
+<header id="top">
+<button class="ib" data-a="mini" data-i="menu" aria-label="Show or hide the sidebar"></button>
+<select id="org" aria-label="Business"></select>
+<button id="gs" data-a="search" data-i="search" aria-label="Search everything"><span>Search everything</span><kbd>Ctrl K</kbd></button>
+<span class="sp"></span>
+<button class="ib" id="bellb" data-a="bell" aria-label="Notifications"></button>
+<button class="ava" id="ava" data-a="prof" aria-label="Profile menu">O</button>
+</header>
+<div id="demo" data-i="alert"><span>Demo data. These figures and names are made up. <a href="#integrations">Import your RT POS reports</a></span></div>
+<main id="page" tabindex="-1"><h1>Command Center</h1><p class="mut">Loading your records</p></main>
+<nav id="bot" aria-label="Quick navigation"></nav>
+</div>
+</div>
+<div id="scrim"></div><div id="full"></div><div id="tip"></div><div id="toast" popover="manual" role="status"></div>
+<dialog id="dlg" aria-label="Details"></dialog>
+<script src="/vendor/hls.min.js"></script><script src="data.js"></script><script src="core.js"></script><script src="pages.js"></script><script src="ai.js"></script><script src="app.js"></script><script src="self.js"></script>
+</body>
+</html>

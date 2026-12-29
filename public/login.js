@@ -1,0 +1,3 @@
+"use strict";
+document.getElementById("lf").addEventListener("submit", async e => { e.preventDefault(); const er = document.getElementById("er"), b = e.target.querySelector("button"); er.textContent = ""; b.disabled = true;
+  try { const r = await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: document.getElementById("em").value, password: document.getElementById("pw").value }) }); if (r.ok) return location.replace("/"); er.textContent = (await r.json()).error; } catch { er.textContent = "The server cannot be reached."; } b.disabled = false; });

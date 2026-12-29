@@ -1,0 +1,3 @@
+@font-face{font-family:Geist;src:url(/vendor/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+label:has(#p-role),label:has(#p-email),#roleSel{display:none!important}
+#top{padding-top:env(safe-area-inset-top,0px);box-sizing:content-box}#top{height:64px}@media(max-width:860px){#top{height:58px}#side{padding-top:env(safe-area-inset-top,0px)}}
